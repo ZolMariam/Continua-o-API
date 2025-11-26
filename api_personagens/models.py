@@ -16,8 +16,7 @@ class Obra(models.Model):
     estudio_produtora = models.CharField(max_length=100)
     
     def __str__(self):
-        return self.titulo
-    
+        return f'{self.titulo}'
     
 class AtorDublador(models.Model):
     nome = models.CharField(max_length=100)
@@ -25,7 +24,7 @@ class AtorDublador(models.Model):
     data_nascimento = models.DateField()
     
     def __str__(self):
-        return self.nome
+        return f'{self.nome}'
     
 class Personagem(models.Model):
     genero_choices = [
@@ -42,5 +41,35 @@ class Personagem(models.Model):
     obra = models.ForeignKey(Obra, on_delete=models.CASCADE) #si se elimina el actor se elimina la obra tambien (cascade)
     
     def __str__(self):
-        return self.nome, self.ator_dublador
+        return f'{self.nome}, {self.ator_dublador}'
+    
+class Relacionamento(models.Model):
+    TIPO_RELACIONAMENTO_CHOICES = [
+        ('RF', 'RELACIONAMENTO FAMILIAR'),
+        ('RA', 'RELACIONAMENTO AMOROSO'),
+        ('RAZ', 'RELACIONAMENTO DE AMIZADE'),
+        ('RP', 'RELACIONAMENTO PROFISSIONAL')
+    ]
+ 
+    personagem1 = models.ForeignKey(Personagem, on_delete=models.SET_NULL, null=True, related_name='personagem1')
+    personagem2 = models.ForeignKey(Personagem, on_delete=models.SET_NULL, null=True, related_name='personagem2')
+    tipo_relacionamento = models.CharField(max_length=3, choices=TIPO_RELACIONAMENTO_CHOICES)
+ 
+    def __str__(self):
+        return f'{self.personagem1} - {self.personagem2} : {self.tipo_relacionamento}'
+
+class Habilidade(models.Model):
+    nome = models.CharField(max_length= 100)
+    descricao = models.CharField(max_length=100)
+    
+    def __str__(self):
+        return f'{self.nome}\n{self.descricao}'
+    
+class Personagem_Habilidade(models.Model):
+    personagem= models.ForeignKey(Personagem, on_delete=models.CASCADE)
+    habilidade = models.ForeignKey(Habilidade, on_delete=models.CASCADE)
+
+    
+    
+
     
